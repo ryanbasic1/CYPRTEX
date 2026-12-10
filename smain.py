@@ -31,15 +31,11 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://cyprtex-1.onrender.com"
-    ],
-    allow_credentials=True,
+    allow_origins=["https://cyprtex-1.onrender.com"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
 @app.post("/send_encryption/{text}/{password}")
 async def encryptiondata(text:str,password:str):
     return f"encrypted data succesfully := {encrypet(text,password)}"
