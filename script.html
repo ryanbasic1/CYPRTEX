@@ -1,0 +1,408 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        *{
+            background-color: rgb(155, 155, 236);
+            color: black;
+            text-align: center;
+
+        }
+        #input_areafortext{
+            height: 12px;
+            width:12.5%;
+            padding-bottom: 10px;
+        }
+        #input_areaforpassword{
+            padding-top: 12px;
+            height: 12px;
+            width:12.5%;
+
+        }
+        #encrypted_result{
+            display: block;
+            margin: 10px auto;
+            text-align: center;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <h1> hello guyz welcome to the encryption and decryption for your secreat chats </h1>
+
+
+    <input type="text" id = "input_areafortext" , placeholder = "enter the sentence to encryption"> 
+    <br>
+    <input type="text" id = "input_areaforpassword" , placeholder = "enter the sentence to encryption"> 
+    <br>
+    <button id = "encrypt_btn" onclick = "send_data()"> encrypt </button>
+    <br>
+    <p id = "encrypted_result">
+    </p>
+
+    <br>
+
+    decryption text :<input type="text" id = "areafortext" , placeholder = "enter the encrypted sentence"> 
+    <br>
+    password :<input type="text" id = "areaforpassword" , placeholder = "enter the password"> 
+    <br>
+    <button id = "decryption_btn" onclick = "recive_data()"> decrypt </button>
+    <br>
+    <p id = "decrypted_result">
+    </p>
+
+    <br>
+    
+    <script>
+        const API = "http://localhost:8000";
+        async function send_data(){
+            const paragraph = document.getElementById("input_areafortext").value;
+            const password = document.getElementById("input_areaforpassword").value;
+            const data = await fetch(`${API}/send_encryption/${paragraph}/${password}`,{method:'POST'}
+
+            )
+            const real_data = await data.json();
+
+            document.getElementById("encrypted_result").innerHTML = real_data;
+            console.log(data);
+
+            
+        }
+        async function send_data2(inp,password){
+
+            const response = await fetch(`${API}/send_encryption/${inp}/${password}`,{
+                method: 'POST',
+            });
+            const data =  await response.json();
+            console.log(data);
+        }
+
+        async function recive_data(){
+            const inp = document.getElementById("areafortext").value;
+            const password = document.getElementById("areaforpassword").value;
+            const response = await fetch(`${API}/decryption/${inp}/${password}`,{
+                method: 'POST',
+            });
+            
+            const data =  await response.json();
+            document.getElementById("decrypted_result").innerHTML = data;
+            
+        }
+        
+
+
+    </script>
+    
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYPRTEX | Secure Communication</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080d18;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            padding: 40px 20px;
+            background-image: radial-gradient(circle at top, #192c50, #080d18 65%);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 40px;
+            background: linear-gradient(90deg, #fff, #619cff, #55e5ce);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: #8995aa;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-top: 10px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .navigation a {
+            padding: 13px 28px;
+            border: 1px solid #30415e;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #aab8d0;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .navigation a:hover,
+        .navigation a.active {
+            background: linear-gradient(100deg, #3978f6, #6658ed);
+            color: white;
+            border-color: transparent;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            margin: auto;
+            padding: 40px 35px;
+            background: rgba(17, 27, 44, 0.95);
+            border: 1px solid #293c5a;
+            border-radius: 20px;
+            box-shadow: 0 20px 70px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #8995aa;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin: 12px 0;
+            background: #0b1423;
+            border: 1px solid #30415e;
+            border-radius: 11px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #548cff;
+            box-shadow: 0 0 12px #3978f644;
+        }
+
+        input::placeholder {
+            color: #718099;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 15px;
+            background: linear-gradient(100deg, #3978f6, #6658ed);
+            border: none;
+            border-radius: 11px;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px #3978f655;
+        }
+
+        #decryption_btn {
+            background: linear-gradient(100deg, #079b91, #14b88b);
+        }
+
+        #decryption_btn:hover {
+            box-shadow: 0 8px 25px #14b88b55;
+        }
+
+        #encrypted_result,
+        #decrypted_result {
+            margin-top: 22px;
+            padding: 18px;
+            min-height: 55px;
+            background: #0b1423;
+            border: 1px solid #30415e;
+            border-radius: 11px;
+            color: #63d9c2;
+            overflow-wrap: anywhere;
+            text-align: left;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            color: #62718a;
+            font-size: 12px;
+            margin-top: 35px;
+        }
+
+        @media(max-width: 500px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .navigation a {
+                padding: 12px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CRYPTEX</h1>
+    <p>ADVANCED SECURE COMMUNICATION SYSTEM</p>
+</header>
+
+<div class="navigation">
+    <a href="#" id="encrypt_link" class="active" onclick="show_encryption(); return false;">
+        Encryption
+    </a>
+
+    <a href="#" id="decrypt_link" onclick="show_decryption(); return false;">
+        Decryption
+    </a>
+</div>
+
+<!-- ENCRYPTION SECTION -->
+
+<div class="container" id="encryption_section">
+
+    <h2>Message Encryption</h2>
+
+    <p class="description">
+        Protect your messages with secure encryption.
+    </p>
+
+    <input type="text" id="input_areafortext" placeholder="Enter your secret message">
+
+    <input type="text" id="input_areaforpassword" placeholder="Enter your encryption password">
+
+    <button id="encrypt_btn" onclick="send_data()">
+        ENCRYPT MESSAGE →
+    </button>
+
+    <p id="encrypted_result"></p>
+
+</div>
+
+
+<!-- DECRYPTION SECTION -->
+
+<div class="container hidden" id="decryption_section">
+
+    <h2>Message Decryption</h2>
+
+    <p class="description">
+        Recover your original message using your password.
+    </p>
+
+    <input type="text" id="areafortext" placeholder="Enter encrypted message">
+
+    <input type="text" id="areaforpassword" placeholder="Enter your decryption password">
+
+    <button id="decryption_btn" onclick="recive_data()">
+        DECRYPT MESSAGE →
+    </button>
+
+    <p id="decrypted_result"></p>
+
+</div>
+
+<footer>
+    CRYPTEX © 2026 | Secure Your Digital Communication
+</footer>
+
+
+<script>
+
+    function show_encryption() {
+        document.getElementById("encryption_section").classList.remove("hidden");
+        document.getElementById("decryption_section").classList.add("hidden");
+
+        document.getElementById("encrypt_link").classList.add("active");
+        document.getElementById("decrypt_link").classList.remove("active");
+    }
+
+    function show_decryption() {
+        document.getElementById("decryption_section").classList.remove("hidden");
+        document.getElementById("encryption_section").classList.add("hidden");
+
+        document.getElementById("decrypt_link").classList.add("active");
+        document.getElementById("encrypt_link").classList.remove("active");
+    }
+
+    const API = "http://localhost:8000";
+
+    async function send_data(){
+        const paragraph = document.getElementById("input_areafortext").value;
+        const password = document.getElementById("input_areaforpassword").value;
+        const data = await fetch(`${API}/send_encryption/${paragraph}/${password}`,{method:'POST'}
+
+        )
+        const real_data = await data.json();
+
+        document.getElementById("encrypted_result").innerHTML = real_data;
+        console.log(data);
+
+    }
+
+    async function send_data2(inp,password){
+
+        const response = await fetch(`${API}/send_encryption/${inp}/${password}`,{
+            method: 'POST',
+        });
+        const data =  await response.json();
+        console.log(data);
+    }
+
+    async function recive_data(){
+        const inp = document.getElementById("areafortext").value;
+        const password = document.getElementById("areaforpassword").value;
+        const response = await fetch(`${API}/decryption/${inp}/${password}`,{
+            method: 'POST',
+        });
+
+        const data =  await response.json();
+        document.getElementById("decrypted_result").innerHTML = data;
+
+    }
+
+</script>
+
+</body>
+</html>
