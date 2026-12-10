@@ -36,6 +36,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.get("/health")
+async def root():
+    return {"message": "API is working fine"}
 @app.post("/send_encryption/{text}/{password}")
 async def encryptiondata(text:str,password:str):
     return f"encrypted data succesfully := {encrypet(text,password)}"
